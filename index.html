@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FRNSW Trainer" />
+  <title>FRNSW Station Trainer</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <p class="eyebrow">FRNSW Recruit Trainer</p>
+      <h1>Station quick recall</h1>
+      <p class="sub">Choose a range, answer in your head, reveal, then mark it.</p>
+    </section>
+
+    <section class="panel controls" aria-label="Quiz settings">
+      <div class="grid two">
+        <label>From station number
+          <input id="fromNo" type="number" inputmode="numeric" min="1" max="999" value="1" />
+        </label>
+        <label>To station number
+          <input id="toNo" type="number" inputmode="numeric" min="1" max="999" value="20" />
+        </label>
+      </div>
+
+      <div class="grid two">
+        <label>Mode
+          <select id="direction">
+            <option value="numberToName">Number to station</option>
+            <option value="nameToNumber">Station to number</option>
+            <option value="mixed">Mixed</option>
+          </select>
+        </label>
+        <label>Order
+          <select id="order">
+            <option value="random">Random</option>
+            <option value="sequential">Sequential</option>
+            <option value="weak">Weak stations</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="quick-ranges" aria-label="Quick ranges">
+        <button class="chip" data-range="1-20">001-020</button>
+        <button class="chip" data-range="21-40">021-040</button>
+        <button class="chip" data-range="41-60">041-060</button>
+        <button class="chip" data-range="61-80">061-080</button>
+        <button class="chip" data-range="81-100">081-100</button>
+        <button class="chip" data-range="1-100">001-100</button>
+      </div>
+
+      <p id="rangeInfo" class="range-info"></p>
+      <button id="startBtn" class="primary full">Start quiz</button>
+    </section>
+
+    <section class="panel card" aria-live="polite">
+      <div id="cardMode" class="card-mode">Ready</div>
+      <div id="prompt" class="prompt">Select a range</div>
+      <div id="answer" class="answer"></div>
+      <p id="hint" class="hint">Tap Start quiz when ready.</p>
+      <div class="button-row">
+        <button id="checkBtn" class="primary" disabled>Check answer</button>
+        <button id="nextBtn" disabled>Next question</button>
+      </div>
+      <div class="button-row small-row">
+        <button id="gotBtn" class="success" disabled>Got it</button>
+        <button id="missBtn" class="danger" disabled>Missed</button>
+      </div>
+    </section>
+
+    <section class="panel stats" aria-label="Stats">
+      <div><span id="total">0</span><small>Total</small></div>
+      <div><span id="correct">0</span><small>Got it</small></div>
+      <div><span id="missed">0</span><small>Missed</small></div>
+      <div><span id="accuracy">0%</span><small>Accuracy</small></div>
+    </section>
+
+    <section class="panel">
+      <details>
+        <summary>Cheat sheet</summary>
+        <div id="cheatList" class="cheat-list"></div>
+      </details>
+    </section>
+
+    <section class="panel footer-actions">
+      <button id="resetBtn">Reset stats</button>
+      <button id="installBtn" hidden>Install app</button>
+    </section>
+  </main>
+  <script src="stations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
